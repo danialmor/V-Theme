@@ -7,7 +7,7 @@
  *  variables (--t-*). Pin the major version (v1) so later versions never break a project. */
 (function (root) {
   'use strict';
-  var VERSION = '1.0.0', KEY = 'theme.v1';
+  var VERSION = '1.1.0', KEY = 'theme.v1';
 
   /* ── colour maths ─────────────────────────────────────────────────── */
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -34,7 +34,10 @@
     T('aurora', 'Aurora', 'dark', { bg: '#0a0f2e', bg2: '#121850', surface: '#161c4a', surface2: '#1d2459', ink: '#eef0ff', accent: '#8f74ff', accent2: '#ff6fb8', mesh: ['#7c5cff', '#3d6dff', '#ff5fb0'] }),
     T('midnight', 'Midnight plum', 'dark', { bg: '#17111f', bg2: '#251a33', surface: '#241a30', surface2: '#2d2139', ink: '#f6eff8', accent: '#b78cff', accent2: '#ff8fb5', mesh: ['#8c5cff', '#ff6fa8', '#4f7cff'] }),
     T('cacao', 'Cacao', 'light', { bg: '#fbf3e8', bg2: '#f3e4cf', surface: '#fffaf2', surface2: '#fffdf8', ink: '#3a2418', accent: '#e8693a', accent2: '#ffb084', mesh: ['#ffa05f', '#ffc496', '#8fbea0'] }),
-    T('lagoon', 'Lagoon', 'light', { bg: '#f2f8f6', bg2: '#dcefeb', surface: '#fdfefd', surface2: '#f4f9f8', ink: '#13302d', accent: '#1a7a6e', accent2: '#4cc3b1', mesh: ['#6fd6c6', '#b8e8df', '#ffd6b0'] })
+    T('lagoon', 'Lagoon', 'light', { bg: '#f2f8f6', bg2: '#dcefeb', surface: '#fdfefd', surface2: '#f4f9f8', ink: '#13302d', accent: '#1a7a6e', accent2: '#4cc3b1', mesh: ['#6fd6c6', '#b8e8df', '#ffd6b0'] }),
+    // v1.1 — pure-black (OLED) themes with real glass: surfaces are translucent white over #000, so blur shows through
+    T('obsidian', 'Obsidian (pure black)', 'dark', { bg: '#000000', bg2: '#050505', surface: '#0c0c0d', surface2: '#141416', ink: '#f5f5f7', accent: '#2fd38f', accent2: '#5ab0ff', mesh: ['#1a7a5a', '#1d3f7a', '#3a1d5a'], glass: true }),
+    T('onyx', 'Onyx (pure black, violet)', 'dark', { bg: '#000000', bg2: '#060509', surface: '#0d0c11', surface2: '#15131b', ink: '#f4f2ff', accent: '#9b7bff', accent2: '#ff6fb8', mesh: ['#5a3dcc', '#2a3d99', '#99306b'], glass: true })
   ];
 
   /* ── fonts (Fontshare / Google, loaded on demand) ─────────────────── */
@@ -76,6 +79,13 @@
     o['--t-rim'] = dark ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.95)';
     o['--t-glass'] = alpha(d.surface, dark ? .8 : .82); o['--t-glass-lat'] = alpha(d.surface2, dark ? .55 : .7); o['--t-group'] = dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.88)'; o['--t-field'] = dark ? 'rgba(255,255,255,.08)' : alpha(ink, .06); o['--t-tile'] = dark ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.6)';
     d.mesh.forEach(function (m, i) { o['--t-mesh' + (i + 1)] = alpha(m, dark ? .28 : .34); });
+    o['--t-blur'] = '18px';
+    if (d.glass) {                                    // glass on pure black: translucent white panes, crisp rims, soft dim glows
+      o['--t-glass'] = 'rgba(255,255,255,.055)'; o['--t-glass-lat'] = 'rgba(255,255,255,.085)'; o['--t-group'] = 'rgba(255,255,255,.04)'; o['--t-field'] = 'rgba(255,255,255,.07)'; o['--t-tile'] = 'rgba(255,255,255,.06)';
+      o['--t-rim'] = 'rgba(255,255,255,.12)'; o['--t-line'] = 'rgba(255,255,255,.1)'; o['--t-line-fine'] = 'rgba(255,255,255,.06)'; o['--t-line-strong'] = 'rgba(255,255,255,.18)';
+      o['--t-shadow'] = 'rgba(0,0,0,.9)'; o['--t-shadow-soft'] = 'rgba(0,0,0,.6)'; o['--t-blur'] = '24px';
+      d.mesh.forEach(function (m, i) { o['--t-mesh' + (i + 1)] = alpha(m, .22); });
+    }
     o['--t-danger'] = dark ? '#ff8d85' : '#c0301f'; o['--t-danger-bg'] = dark ? '#4a1f22' : '#fbdad5'; o['--t-ok'] = dark ? '#6fdba9' : '#1f8a5b';
     HUES.forEach(function (h) { var r = ramp(d.hues[h], d.mode, d.bg); o['--t-' + h + '-c'] = r.c; o['--t-' + h + '-f'] = r.f; o['--t-' + h + '-a'] = r.a; o['--t-' + h + '-s'] = r.s; o['--t-' + h] = d.hues[h]; });
     return o;
