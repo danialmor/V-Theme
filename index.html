@@ -123,6 +123,8 @@
     var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use })[tab](v);
   }
   T.onChange(function () { /* keep the page's own chrome in sync */ });
+  /* Embedded in another app (e.g. VERTEX's theme card): tell the host which theme was chosen. Same origin, so custom themes are shared too. */
+  if (window.parent !== window) { document.documentElement.classList.add('embedded'); T.onChange(function (d) { try { window.parent.postMessage({ type: 'theme:use', id: d.id, mode: d.mode, name: d.name }, '*'); } catch (e) { } }); }
   render();
 })();
 </script>
