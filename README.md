@@ -46,3 +46,9 @@ A theme definition can set `glass: true` (see `obsidian`) to get glass panes on 
 
 ## Licence note
 Everything here is original code (colour maths, tokens, engine, lab). It contains **no Moxen component code** — only the design rules (cream/pastel palettes, springs) that inspired it. Keep Moxen's components inside finished projects, with credit, as their licence requires.
+
+## Design System preview · Lab 1.2.0
+
+The **Design System** tab selects template, layout, density and icon style in an interactive preview. It saves a validated local profile and can undo previous changes. **About** records versions and offers rollback of the local profile. No existing project is silently updated.
+
+Opt-in extension, version-pinned: [Design System 1.0.0](v1/design-system-1.0.0.md). Load the corresponding CSS and JS alongside Theme v1, then apply a profile to an opt-in component tree. Future releases use separate asset versions; keep the previous version and profile for rollback.
