@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#f3f6ff">
 <link rel="stylesheet" href="v1/theme.css">
 <script src="v1/theme.js"></script>
+<link rel="stylesheet" href="v1/design-system-1.0.0.css">
+<script src="v1/design-system-1.0.0.js"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--t-bg); color: var(--t-ink); font: 15px/1.5 var(--f-text); min-height: 100vh; background-image: radial-gradient(55% 45% at 0% 0%, var(--t-mesh1), transparent 70%), radial-gradient(50% 45% at 100% 100%, var(--t-mesh2), transparent 72%); background-attachment: fixed; }
@@ -38,12 +40,13 @@
   .edgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .ed { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 14px; background: var(--t-line-fine); font-size: 13px; font-weight: 600; } .ed input { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 10px 16px; border-radius: 14px; background: var(--t-ink); color: var(--t-bg); font-weight: 600; z-index: 99; }
   .note { color: var(--t-faint); font-size: 13px; }
+  .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.ds-group{padding:12px;border:1px solid var(--t-line);border-radius:16px;background:var(--t-surface)}.ds-group h3{margin:0 0 8px;font-size:15px}.ds-choice{display:block;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--t-line);border-radius:10px;min-height:44px;background:var(--t-surface);margin:5px 0}.ds-choice[aria-pressed=true]{border:2px solid var(--t-accent);background:var(--t-accent-soft)}.ds-choice small{display:block;color:var(--t-soft)}.ds-preview{margin:14px 0}.ds-metrics{display:flex;flex-wrap:wrap;gap:8px}.ds-metrics b{font-size:20px;display:block}.ds-preview .vd-card p{margin:5px 0}.ds-release{padding:12px 0;border-bottom:1px solid var(--t-line)}.ds-group button:focus-visible,.ds-preview button:focus-visible{outline:2px solid var(--t-accent);outline-offset:3px}.ds-profile-code{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One colour and font system for every project. Pin <code>v1</code> and it never changes under you.</p></div>
+    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One design system for every project. <small style="font-size:11px">Lab v1.2.0 · version-pinned libraries</small></p></div>
     <span class="grow"></span>
     <div class="seg" id="tabs" role="tablist"></div>
   </header>
@@ -51,7 +54,7 @@
 </div>
 <script>
 (function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, C = T.color, tab = 'themes', q = '', kind = 'all';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = 'themes', q = '', kind = 'all', LAB_VERSION='1.2.0', sampleSection='Overview';
   T.init({});
   function h(tag, a) { var e = document.createElement(tag); a = a || {}; for (var k in a) { var v = a[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.setAttribute('style', v); else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v); else e.setAttribute(k, v === true ? '' : v); } for (var i = 2; i < arguments.length; i++) add(e, arguments[i]); return e; }
   function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k)) k.forEach(function (x) { add(e, x); }); else e.appendChild(k.nodeType ? k : document.createTextNode(String(k))); }
@@ -121,10 +124,39 @@
     dlg.addEventListener('close', function () { dlg.remove(); T.endPreview(); render(); });
   }
 
+  function dsIcon(name) {
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','vd-icon');svg.setAttribute('aria-hidden','true');
+    p.setAttribute('d',({Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Projects:'M3 6h7l2 2h9v12H3z',Settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',Action:'M5 12h14 M12 5v14'})[name]);svg.appendChild(p);return svg
+  }
+  function dsPreview(profile) {
+    var wrapper=h('div',{class:'ds-preview'}),nav=h('nav',{class:'vd-nav','aria-label':'Sample layout'},['Overview','Projects','Settings'].map(function(name){return h('button',{class:'vd-action'+(sampleSection===name?' primary':''),onclick:function(){sampleSection=name;render()}},dsIcon(name),name)}));
+    var body=h('div',{class:'vd-content'},h('div',{class:'vd-card'},h('strong',null,sampleSection),h('p',{class:'note'},sampleSection==='Overview'?'Workspace summary':sampleSection==='Projects'?'Project list and status':'Account preferences'),h('div',{class:'ds-metrics'},h('div',{class:'vd-card'},h('b',null,'17'),'Platforms'),h('div',{class:'vd-card'},h('b',null,'3'),'Active'),h('div',{class:'vd-card'},h('b',null,'04'),'Identity'))),h('div',{class:'vd-card'},h('strong',null,'Component standard'),h('p',{class:'note'},'An example action and input use the selected shape and density.'),h('div',{class:'acts'},h('button',{class:'vd-action primary',onclick:function(){toast('Preview action')}},dsIcon('Action'),'Primary action'),h('button',{class:'vd-action',onclick:function(){toast('Preview action')}},'Secondary'),h('input',{type:'text','aria-label':'Sample input',placeholder:'Search projects…'}))));
+    wrapper.appendChild(h('div',{class:'vd-shell'},nav,body));D.apply(wrapper,profile);return wrapper
+  }
+  function dsControls(v){
+    if(!D){v.appendChild(h('p',{class:'note'},'Design library unavailable. Existing theme controls remain unchanged.'));return}
+    var profile=D.current(),labels={template:'Template',layout:'Layout',density:'Component spacing & standards',icons:'Icon style'};
+    v.appendChild(h('div',{class:'two'},h('div',null,h('h2',null,'Design System'),h('p',{class:'note'},'Select a reusable design profile. This is a local preview; connected projects keep their pinned version until explicitly integrated.')),h('div',{class:'acts'},h('button',{class:'btn',disabled:!D.canUndo(),onclick:function(){D.undo();render();toast('Previous profile restored')}},'Undo last change'),h('button',{class:'btn',onclick:function(){D.reset();render();toast('Baseline selected')}},'Restore baseline'))));
+    v.appendChild(h('div',{class:'ds-grid'},Object.keys(labels).map(function(k){return h('section',{class:'ds-group'},h('h3',null,labels[k]),D.choices[k].map(function(x){return h('button',{class:'ds-choice','aria-pressed':profile[k]===x[0],onclick:function(){var next=Object.assign({},profile);next[k]=x[0];D.change(next);render()}},h('b',null,x[1]),h('small',null,x[2]))}))})));
+    v.appendChild(h('h3',{class:'sec'},'Interactive preview'));v.appendChild(dsPreview(profile));
+    var snippet='<link rel="stylesheet" href="https://danialmor.github.io/theme/v1/design-system-1.0.0.css">\n<script src="https://danialmor.github.io/theme/v1/design-system-1.0.0.js"><\/script>\n<script>ThemeDesign.apply(document.documentElement, '+JSON.stringify(profile)+')<\/script>';
+    v.appendChild(h('h3',{class:'sec'},'Version-pinned integration'));v.appendChild(h('p',{class:'note'},'Use these original, scoped components or write an adapter for existing applications. Import colours and fonts from Theme as before. Templates here are VERTEX presets, not copied third-party code.'));
+    v.appendChild(h('div',{class:'acts'},h('button',{class:'btn primary',onclick:function(){copy(D.json(profile),'Design profile copied')}},'Copy profile JSON'),h('button',{class:'btn',onclick:function(){copy(snippet,'Integration snippet copied')}},'Copy integration')));
+    v.appendChild(h('pre',{class:'ds-profile-code'},D.json(profile)));
+  }
+  function about(v){
+    v.appendChild(h('h2',null,'About Theme'),h('p',{class:'note'},'Lab version '+LAB_VERSION+' · colour and font engine '+T.version+' · Design System '+(D?D.version:'unavailable')));
+    v.appendChild(h('div',{class:'ds-release'},h('b',null,'1.2.0 · 25 December 2026'),h('p',null,'Added Design System controls for template, layout, component spacing and icon style; interactive previews, version-pinned integration and profile rollback.')));
+    v.appendChild(h('div',{class:'ds-release'},h('b',null,'1.1.0'),h('p',null,'Pure-black glass themes and adaptive light/dark theme selection. Existing v1 engine stays unchanged.')));
+    v.appendChild(h('div',{class:'ds-release'},h('b',null,'1.0.0'),h('p',null,'Colour, font and shape tokens, theme editor and integration snippets.')));
+    v.appendChild(h('h3',{class:'sec'},'Restore a previous design profile'));
+    if(D){v.appendChild(h('p',{class:'note'},D.history().length+' previous profile change(s) available in this browser. Rollback affects the local design profile, not user data or deployed project code.'));v.appendChild(h('div',{class:'acts'},h('button',{class:'btn primary',disabled:!D.canUndo(),onclick:function(){D.undo();render();toast('Previous profile restored')}},'Restore previous profile'),h('button',{class:'btn',onclick:function(){D.reset();render();toast('Baseline selected')}},'Restore baseline')));v.appendChild(h('pre',{class:'ds-profile-code'},D.json()));}
+    v.appendChild(h('h3',{class:'sec'},'Safe project upgrades'));v.appendChild(h('p',{class:'note'},'Existing apps keep v1/theme.css and v1/theme.js. The optional design extension has its own fixed files (1.0.0). Approve a new version before changing a project’s integration; use its previous pinned files to roll back. This lab does not silently deploy changes to other apps.'));
+  }
   function render() {
-    var tabs = [['themes', 'Themes'], ['colours', 'Colours'], ['fonts', 'Fonts'], ['use', 'Use it']], t = $('#tabs'); t.innerHTML = '';
+    var tabs = [['themes', 'Themes'], ['colours', 'Colours'], ['fonts', 'Fonts'], ['use', 'Use it'],['design','Design System'],['about','About · '+LAB_VERSION]], t = $('#tabs'); t.innerHTML = '';
     tabs.forEach(function (x) { t.appendChild(h('button', { role: 'tab', 'aria-pressed': tab === x[0], onclick: function () { tab = x[0]; q = ''; render(); } }, x[1])); });
-    var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use })[tab](v);
+    var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use, design: dsControls, about: about })[tab](v);
   }
   T.onChange(function () { /* keep the page's own chrome in sync */ });
   /* Embedded in another app (e.g. VERTEX's theme card): tell the host which theme was chosen. Same origin, so custom themes are shared too. */
