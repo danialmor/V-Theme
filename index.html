@@ -46,7 +46,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One design system for every project. <small style="font-size:11px">Lab v1.2.0 · version-pinned libraries</small></p></div>
+    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One design system for every project. <small style="font-size:11px">Lab v1.3.0 · version-pinned libraries</small></p></div>
     <span class="grow"></span>
     <div class="seg" id="tabs" role="tablist"></div>
   </header>
@@ -54,7 +54,7 @@
 </div>
 <script>
 (function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = 'themes', q = '', kind = 'all', LAB_VERSION='1.2.0', sampleSection='Overview';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = location.hash==='#msp-bi'?'msp-bi':'themes', q = '', kind = 'all', LAB_VERSION='1.3.0', sampleSection='Overview';
   T.init({});
   function h(tag, a) { var e = document.createElement(tag); a = a || {}; for (var k in a) { var v = a[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.setAttribute('style', v); else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v); else e.setAttribute(k, v === true ? '' : v); } for (var i = 2; i < arguments.length; i++) add(e, arguments[i]); return e; }
   function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k)) k.forEach(function (x) { add(e, x); }); else e.appendChild(k.nodeType ? k : document.createTextNode(String(k))); }
@@ -96,7 +96,7 @@
     v.appendChild(h('p', { class: 'note' }, 'Headings: ' + curD + ' · Text: ' + curT + '. Persian text falls back to Vazirmatn automatically.')); v.appendChild(list); draw();
   }
   function use(v) {
-    var d = T.current(), base = 'https://danialmor.github.io/theme/v1/';
+    var d = T.current(), base = 'https://danialmor.github.io/V-Theme/v1/';
     var snip1 = '<link rel="stylesheet" href="' + base + 'theme.css">\n<script src="' + base + 'theme.js"><\/script>\n<script>Theme.init({ light: \'' + (T.config().light) + '\', dark: \'' + (T.config().dark) + '\' })<\/script>';
     var snip2 = '<link rel="stylesheet" href="' + base + 'theme.css">\n<html data-theme-id="' + d.id + '">   <!-- CSS only, no JavaScript -->';
     var snip3 = '/* any CSS in your project */\nbody  { background: var(--t-bg); color: var(--t-ink); font-family: var(--f-text); }\n.card { background: var(--t-surface); border: 1px solid var(--t-line); }\n.cta  { background: linear-gradient(135deg, var(--t-accent), var(--t-accent2)); color: var(--t-on-accent); }\n.tag  { background: var(--t-violet-c); color: var(--t-violet-a); }';
@@ -139,7 +139,7 @@
     v.appendChild(h('div',{class:'two'},h('div',null,h('h2',null,'Design System'),h('p',{class:'note'},'Select a reusable design profile. This is a local preview; connected projects keep their pinned version until explicitly integrated.')),h('div',{class:'acts'},h('button',{class:'btn',disabled:!D.canUndo(),onclick:function(){D.undo();render();toast('Previous profile restored')}},'Undo last change'),h('button',{class:'btn',onclick:function(){D.reset();render();toast('Baseline selected')}},'Restore baseline'))));
     v.appendChild(h('div',{class:'ds-grid'},Object.keys(labels).map(function(k){return h('section',{class:'ds-group'},h('h3',null,labels[k]),D.choices[k].map(function(x){return h('button',{class:'ds-choice','aria-pressed':profile[k]===x[0],onclick:function(){var next=Object.assign({},profile);next[k]=x[0];D.change(next);render()}},h('b',null,x[1]),h('small',null,x[2]))}))})));
     v.appendChild(h('h3',{class:'sec'},'Interactive preview'));v.appendChild(dsPreview(profile));
-    var snippet='<link rel="stylesheet" href="https://danialmor.github.io/theme/v1/design-system-1.0.0.css">\n<script src="https://danialmor.github.io/theme/v1/design-system-1.0.0.js"><\/script>\n<script>ThemeDesign.apply(document.documentElement, '+JSON.stringify(profile)+')<\/script>';
+    var snippet='<link rel="stylesheet" href="https://danialmor.github.io/V-Theme/v1/design-system-1.0.0.css">\n<script src="https://danialmor.github.io/V-Theme/v1/design-system-1.0.0.js"><\/script>\n<script>ThemeDesign.apply(document.documentElement, '+JSON.stringify(profile)+')<\/script>';
     v.appendChild(h('h3',{class:'sec'},'Version-pinned integration'));v.appendChild(h('p',{class:'note'},'Use these original, scoped components or write an adapter for existing applications. Import colours and fonts from Theme as before. Templates here are VERTEX presets, not copied third-party code.'));
     v.appendChild(h('div',{class:'acts'},h('button',{class:'btn primary',onclick:function(){copy(D.json(profile),'Design profile copied')}},'Copy profile JSON'),h('button',{class:'btn',onclick:function(){copy(snippet,'Integration snippet copied')}},'Copy integration')));
     v.appendChild(h('pre',{class:'ds-profile-code'},D.json(profile)));
@@ -153,14 +153,30 @@
     if(D){v.appendChild(h('p',{class:'note'},D.history().length+' previous profile change(s) available in this browser. Rollback affects the local design profile, not user data or deployed project code.'));v.appendChild(h('div',{class:'acts'},h('button',{class:'btn primary',disabled:!D.canUndo(),onclick:function(){D.undo();render();toast('Previous profile restored')}},'Restore previous profile'),h('button',{class:'btn',onclick:function(){D.reset();render();toast('Baseline selected')}},'Restore baseline')));v.appendChild(h('pre',{class:'ds-profile-code'},D.json()));}
     v.appendChild(h('h3',{class:'sec'},'Safe project upgrades'));v.appendChild(h('p',{class:'note'},'Existing apps keep v1/theme.css and v1/theme.js. The optional design extension has its own fixed files (1.0.0). Approve a new version before changing a project’s integration; use its previous pinned files to roll back. This lab does not silently deploy changes to other apps.'));
   }
+  function kit(v) {
+    var frame=h('iframe',{src:'starter/index.html',title:'MSP-BI template preview',style:'display:block;width:100%;height:650px;max-width:100%;margin:16px auto;border:1px solid var(--t-line);border-radius:18px'});
+    var sizes=h('div',{class:'acts'});
+    ['Desktop','Tablet','Phone'].forEach(function(label,i){
+      sizes.appendChild(h('button',{class:'btn',onclick:function(){frame.style.width=['100%','768px','390px'][i]}},label))
+    });
+    v.appendChild(h('h2',null,'MSP-BI workspace'));
+    v.appendChild(h('p',{class:'note'},'Starter 1.0 · Dashboard 4.5.5 · Theme v1. Try the sidebar, edit a sample project or change the layout in Appearance. Sample edits reset on reload.'));
+    v.appendChild(h('div',{class:'acts'},h('a',{class:'btn primary',download:'msp-bi-template.zip',href:'msp-bi-template.zip'},'Download template ZIP'),h('a',{class:'btn',target:'_blank',rel:'noopener',href:'starter/'},'Open preview')));
+    v.appendChild(sizes);v.appendChild(frame);
+    v.appendChild(h('h3',null,'Standards and source files'));
+    v.appendChild(h('p',{class:'note'},'Extract both folders and open starter/index.html. Replace the sample rows in workspace.js. The kit contains interface files only, with no production accounts, project records or server services.'));
+    [['Design standards','DESIGN.md'],['Dashboard rules','THEME-RULES.md'],['Setup','README.md'],['Dashboard CSS','dashboard.css'],['Icon buttons','ui-btn.css'],['Workspace script','workspace.js']].forEach(function(file){
+      v.appendChild(h('a',{class:'btn',href:'starter/'+file[1],target:'_blank',rel:'noopener'},file[0]))
+    });
+  }
   function render() {
-    var tabs = [['themes', 'Themes'], ['colours', 'Colours'], ['fonts', 'Fonts'], ['use', 'Use it'],['design','Design System'],['about','About · '+LAB_VERSION]], t = $('#tabs'); t.innerHTML = '';
-    tabs.forEach(function (x) { t.appendChild(h('button', { role: 'tab', 'aria-pressed': tab === x[0], onclick: function () { tab = x[0]; q = ''; render(); } }, x[1])); });
-    var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use, design: dsControls, about: about })[tab](v);
+    var tabs = [['themes', 'Themes'], ['colours', 'Colours'], ['fonts', 'Fonts'], ['use', 'Use it'],['design','Design System'],['msp-bi','MSP-BI Template'],['about','About · '+LAB_VERSION]], t = $('#tabs'); t.innerHTML = '';
+    tabs.forEach(function (x) { t.appendChild(h('button', { role: 'tab', 'aria-pressed': tab === x[0], onclick: function () { tab = x[0]; history.replaceState(null,'',location.pathname+location.search+(tab==='msp-bi'?'#msp-bi':'')); q = ''; render(); } }, x[1])); });
+    var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use, design: dsControls, 'msp-bi': kit, about: about })[tab](v);
   }
   T.onChange(function () { /* keep the page's own chrome in sync */ });
   /* Embedded in another app (e.g. VERTEX's theme card): tell the host which theme was chosen. Same origin, so custom themes are shared too. */
-  if (window.parent !== window) { document.documentElement.classList.add('embedded'); T.onChange(function (d) { try { window.parent.postMessage({ type: 'theme:use', id: d.id, mode: d.mode, name: d.name }, '*'); } catch (e) { } }); }
+  if (window.parent !== window) { document.documentElement.classList.add('embedded'); T.onChange(function (d) { try { window.parent.postMessage({ type: 'theme:use', id: d.id, mode: d.mode, name: d.name }, location.origin); } catch (e) { } }); }
   render();
 })();
 </script>

@@ -1,7 +1,7 @@
 /*! theme v1.0.0 — one colour + font system for every project.
  *  No dependencies. Include after theme.css:
- *    <link rel="stylesheet" href="https://danialmor.github.io/theme/v1/theme.css">
- *    <script src="https://danialmor.github.io/theme/v1/theme.js"></script>
+ *    <link rel="stylesheet" href="https://danialmor.github.io/V-Theme/v1/theme.css">
+ *    <script src="https://danialmor.github.io/V-Theme/v1/theme.js"></script>
  *    <script>Theme.init({ light: 'ice', dark: 'aurora' })</script>
  *  A theme is ~15 colours + 2 fonts; everything else is derived and published as CSS
  *  variables (--t-*). Pin the major version (v1) so later versions never break a project. */

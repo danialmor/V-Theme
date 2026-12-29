@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-glass="strong"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project workspace · MSP-BI template</title>
+<link rel="stylesheet" href="../v1/theme.css"><link rel="stylesheet" href="../v1/design-system-1.0.0.css">
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="ui-btn.css"><link rel="stylesheet" href="../v1/adapters/vertex.css"><link rel="stylesheet" href="workspace.css">
+<script src="../v1/theme.js"></script><script src="../v1/design-system-1.0.0.js"></script>
+</head><body>
+<div class="shell">
+<nav class="rail" aria-label="Shortcuts">
+<button id="expand" aria-label="Sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg><span class="rxl">Sidebar</span></button>
+<button class="plus" id="create" aria-label="Add project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="rxl">Add project</span></button>
+<button id="mode" aria-label="Light or dark"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="rxl">Light or dark</span></button>
+<button id="direction" aria-label="Reverse direction"><svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg><span class="rxl">RTL / LTR</span></button>
+</nav>
+<main class="main">
+<header class="top"><strong>Project workspace</strong><nav id="sections" aria-label="Pages"><button aria-pressed="true">Overview</button><button aria-pressed="false">Projects</button><button aria-pressed="false">Appearance</button></nav><label id="palette">Theme </label></header>
+<section id="overview">
+<p class="eyebrow">PORTFOLIO / SAMPLE DATA</p><h1>Delivery overview</h1>
+<div id="metrics"></div>
+<div class="card"><h2>Progress by project</h2><div id="bars"></div></div></section>
+<section id="projects" hidden><h1>Projects</h1><div class="card"><div class="actions"><input id="query" type="search" placeholder="Find a project" aria-label="Search projects"><button class="vd-action primary" id="add">Add project</button></div><div class="tw"><table class="tbl"><thead><tr><th>Project</th><th>Plan</th><th>Actual</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<section id="appearance" hidden><h1>Appearance</h1><div class="card" id="options"><label>Glass <select id="glass"><option>strong</option><option>soft</option><option>off</option></select></label></div></section>
+<footer>Sample projects reset on reload. Select a project to edit it.</footer>
+</main></div>
+<dialog id="edit"><form id="form"><h2>Project details</h2><label>Name<input name="project" maxlength="60" required pattern=".*\S.*"></label><label>Plan (%)<input type="number" name="plan" min="0" max="100" required></label><label>Actual (%)<input type="number" name="actual" min="0" max="100" required></label><div class="actions"><button type="button" class="vd-action" id="cancel">Cancel</button><button class="vd-action primary">Save</button></div></form></dialog>
+<script src="workspace.js"></script></body></html>

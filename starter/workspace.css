@@ -1,0 +1,28 @@
+html,html body{height:auto!important;overflow:auto!important}
+html body{font-family:var(--f-text);background:radial-gradient(ellipse at 10% 5%,var(--t-mesh1),transparent 60%),linear-gradient(140deg,var(--t-bg),var(--t-bg2))!important}
+html body .shell,html body .main{height:auto!important;overflow:visible!important;max-height:none!important}
+html body .main{max-width:1180px;padding-block:12px}
+html body .main [hidden]{display:none!important}
+.main .top,.actions,#sections,#options,#palette{display:flex;align-items:center;gap:var(--vd-space);flex-wrap:wrap}
+.main .top,.actions{justify-content:space-between}
+.main .top{position:static!important;padding:12px 16px}
+.main section{display:grid;gap:calc(var(--vd-space) * 1.5)}
+.main h1{font:700 clamp(24px,4vw,36px) var(--f-display);margin:0}
+.eyebrow,footer{font-size:12px;color:var(--t-soft);margin:16px 0 0}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vd-space)}
+#metrics strong{display:block;font:700 clamp(22px,4vw,36px) var(--f-display);margin-top:8px}
+.main .card{padding:calc(var(--vd-space) * 2)!important;border-radius:var(--vd-radius)!important;background:var(--vd-card)!important}
+#bars button{width:100%;display:grid;grid-template-columns:minmax(70px,1fr) 3fr 52px;align-items:center;gap:10px;text-align:start;padding:14px 0;border-bottom:1px solid var(--t-line)}
+#bars span,td{overflow-wrap:anywhere}
+progress{accent-color:var(--t-accent);height:12px;width:100%}
+#sections button,input,select,#rows button{padding:7px 10px;border-radius:var(--vd-radius);color:var(--t-ink);background:var(--t-field);min-height:var(--vd-target);max-width:100%;border:1px solid var(--t-line)}
+#sections button[aria-pressed=true]{background:var(--t-accent);color:var(--t-on-accent)}
+#edit{color:var(--t-ink);background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--vd-radius);margin:auto;width:min(380px,92vw);padding:22px}
+#edit::backdrop{background:rgba(10,20,40,.35)}
+#form,label{display:grid;gap:8px}#form{gap:16px}
+#options label{text-transform:capitalize}
+html body nav.rail svg{stroke-width:var(--vd-icon-stroke);stroke-linecap:var(--vd-icon-cap)}
+html[data-vd-layout=topbar] body .shell,html[data-vd-layout=stacked] body .shell{display:flex!important;flex-direction:column}
+html[data-vd-layout=stacked] body .rail{order:2}
+html:is([data-vd-layout=topbar],[data-vd-layout=stacked]) body nav.rail{flex-direction:row;position:static!important;margin:0;width:100%}
+@media(max-width:760px){html body .shell{display:flex!important;flex-direction:column;padding:10px!important}html body .shell nav.rail{position:static!important;flex-direction:row;margin:0;width:100%;overflow:auto}html body nav.rail .rxl{display:none!important}#expand{display:none}#metrics{grid-template-columns:1fr}.top{border-radius:var(--vd-radius)!important}#sections{gap:3px}#sections button{font-size:12px;padding:6px}}

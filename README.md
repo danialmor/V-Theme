@@ -2,12 +2,12 @@
 
 One colour, font and shape system for every project. Static files on GitHub Pages — nothing to install, works from an iPad browser.
 
-**Live:** https://danialmor.github.io/theme/  (the Theme Lab: pick, edit, copy)
+**Live:** https://danialmor.github.io/V-Theme/  (the Theme Lab: pick, edit, copy)
 
 ## Use it in any project (one line)
 ```html
-<link rel="stylesheet" href="https://danialmor.github.io/theme/v1/theme.css">
-<script src="https://danialmor.github.io/theme/v1/theme.js"></script>
+<link rel="stylesheet" href="https://danialmor.github.io/V-Theme/v1/theme.css">
+<script src="https://danialmor.github.io/V-Theme/v1/theme.js"></script>
 <script>Theme.init({ light: 'ice', dark: 'aurora' })</script>
 ```
 - **CSS only (no JS):** `<html data-theme-id="aurora">` + `theme.css`.
@@ -52,3 +52,6 @@ Everything here is original code (colour maths, tokens, engine, lab). It contain
 The **Design System** tab selects template, layout, density and icon style in an interactive preview. It saves a validated local profile and can undo previous changes. **About** records versions and offers rollback of the local profile. No existing project is silently updated.
 
 Opt-in extension, version-pinned: [Design System 1.0.0](v1/design-system-1.0.0.md). Load the corresponding CSS and JS alongside Theme v1, then apply a profile to an opt-in component tree. Future releases use separate asset versions; keep the previous version and profile for rollback.
+
+## Lab 1.3.0 · MSP-BI Template
+[Preview and download](https://danialmor.github.io/V-Theme/#msp-bi). See [setup](starter/README.md).
