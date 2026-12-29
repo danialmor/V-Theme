@@ -46,7 +46,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One design system for every project. <small style="font-size:11px">Lab v1.3.0 · version-pinned libraries</small></p></div>
+    <div><h1><img id="themeIdentity" src="branding/light.svg?brand=14-v1" width="36" height="36" alt="Theme project 14" style="vertical-align:middle;flex:none"> Theme</h1><p>One design system for every project. <small style="font-size:11px">Lab v<span id="lab-version">1.3.1</span> · version-pinned libraries</small></p></div>
     <span class="grow"></span>
     <div class="seg" id="tabs" role="tablist"></div>
   </header>
@@ -55,6 +55,7 @@
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = location.hash==='#msp-bi'?'msp-bi':'themes', q = '', kind = 'all', LAB_VERSION='1.3.1', sampleSection='Overview';
+  document.getElementById("lab-version").textContent = LAB_VERSION;
   T.init({});
   function h(tag, a) { var e = document.createElement(tag); a = a || {}; for (var k in a) { var v = a[k]; if (k.indexOf("aria-") === 0 && typeof v === "boolean") v = String(v); if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.setAttribute('style', v); else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v); else e.setAttribute(k, v === true ? '' : v); } for (var i = 2; i < arguments.length; i++) add(e, arguments[i]); return e; }
   function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k)) k.forEach(function (x) { add(e, x); }); else e.appendChild(k.nodeType ? k : document.createTextNode(String(k))); }
