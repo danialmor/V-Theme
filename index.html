@@ -22,7 +22,7 @@
   .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 18px 60px; }
   header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
   header.top h1 { font-size: 30px; font-weight: 800; } header.top p { margin: 2px 0 0; color: var(--t-faint); font-size: 13.5px; } .grow { flex: 1; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--t-line-fine); } .seg button { min-height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 13.5px; color: var(--t-soft); } .seg button[aria-pressed=true] { background: var(--t-surface); color: var(--t-ink); box-shadow: 0 4px 10px -5px var(--t-shadow-soft); }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--t-line-fine); } .seg button { min-height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 13.5px; color: var(--t-soft); } .seg button[aria-selected=true], .seg button[aria-pressed=true] { background: var(--t-surface); color: var(--t-ink); box-shadow: 0 4px 10px -5px var(--t-shadow-soft); }
   .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--t-line); background: var(--t-surface); font-weight: 600; font-size: 13.5px; transition: transform .25s; } .btn:active { transform: scale(.96); } .btn.primary { border-color: transparent; color: var(--t-on-accent); background: linear-gradient(135deg, var(--t-accent), var(--t-accent2)); } .btn.danger { color: var(--t-danger); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
   .card { background: var(--t-surface); border: 2px solid var(--t-line); border-radius: 24px; padding: 10px; } .card.on { border-color: var(--t-accent); }
@@ -54,9 +54,9 @@
 </div>
 <script>
 (function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = location.hash==='#msp-bi'?'msp-bi':'themes', q = '', kind = 'all', LAB_VERSION='1.3.0', sampleSection='Overview';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, T = window.Theme, D = window.ThemeDesign, C = T.color, tab = location.hash==='#msp-bi'?'msp-bi':'themes', q = '', kind = 'all', LAB_VERSION='1.3.1', sampleSection='Overview';
   T.init({});
-  function h(tag, a) { var e = document.createElement(tag); a = a || {}; for (var k in a) { var v = a[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.setAttribute('style', v); else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v); else e.setAttribute(k, v === true ? '' : v); } for (var i = 2; i < arguments.length; i++) add(e, arguments[i]); return e; }
+  function h(tag, a) { var e = document.createElement(tag); a = a || {}; for (var k in a) { var v = a[k]; if (k.indexOf("aria-") === 0 && typeof v === "boolean") v = String(v); if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.setAttribute('style', v); else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v); else e.setAttribute(k, v === true ? '' : v); } for (var i = 2; i < arguments.length; i++) add(e, arguments[i]); return e; }
   function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k)) k.forEach(function (x) { add(e, x); }); else e.appendChild(k.nodeType ? k : document.createTextNode(String(k))); }
   function toast(m) { var t = h('div', { class: 'toast' }, m); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
   function copy(txt, msg) { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(function () { var t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }).then(function () { toast(msg || 'Copied'); }, function () { toast(msg || 'Copied'); }); }
@@ -171,12 +171,25 @@
   }
   function render() {
     var tabs = [['themes', 'Themes'], ['colours', 'Colours'], ['fonts', 'Fonts'], ['use', 'Use it'],['design','Design System'],['msp-bi','MSP-BI Template'],['about','About · '+LAB_VERSION]], t = $('#tabs'); t.innerHTML = '';
-    tabs.forEach(function (x) { t.appendChild(h('button', { role: 'tab', 'aria-pressed': tab === x[0], onclick: function () { tab = x[0]; history.replaceState(null,'',location.pathname+location.search+(tab==='msp-bi'?'#msp-bi':'')); q = ''; render(); } }, x[1])); });
+    tabs.forEach(function (x) { t.appendChild(h('button', { role: 'tab', 'aria-selected': tab === x[0], onclick: function () { tab = x[0]; history.replaceState(null,'',location.pathname+location.search+(tab==='msp-bi'?'#msp-bi':'')); q = ''; render(); } }, x[1])); });
     var v = $('#view'); v.innerHTML = ''; ({ themes: themes, colours: colours, fonts: fonts, use: use, design: dsControls, 'msp-bi': kit, about: about })[tab](v);
   }
   T.onChange(function () { /* keep the page's own chrome in sync */ });
   /* Embedded in another app (e.g. VERTEX's theme card): tell the host which theme was chosen. Same origin, so custom themes are shared too. */
-  if (window.parent !== window) { document.documentElement.classList.add('embedded'); T.onChange(function (d) { try { window.parent.postMessage({ type: 'theme:use', id: d.id, mode: d.mode, name: d.name }, location.origin); } catch (e) { } }); }
+  if (window.parent !== window) {
+    document.documentElement.classList.add('embedded');
+    var receiving = false;
+    T.onChange(function (d) {
+      if (!receiving && d.id !== '__preview') window.parent.postMessage({type:'theme:use',id:d.id,mode:d.mode,name:d.name}, location.origin);
+    });
+    window.addEventListener('message', function (e) {
+      if (e.source !== window.parent || e.origin !== location.origin || !e.data || e.data.type !== 'theme:sync') return;
+      var def = T.get(e.data.id);
+      if (!def || T.current().id === def.id) return;
+      receiving = true;
+      try { T.preview(def); if (tab === 'themes') render(); } finally { receiving = false; }
+    });
+  }
   render();
 })();
 </script>
